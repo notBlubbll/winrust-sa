@@ -1,0 +1,10 @@
+[package]
+name = "winrust-win32"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Standalone Win32 building blocks: window inventory, snapping and taskbar overlay windows."
+
+[target.'cfg(windows)'.dependencies]
+windows-sys.workspace = true

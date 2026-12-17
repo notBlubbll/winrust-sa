@@ -1,0 +1,21 @@
+[package]
+name = "winrust-sa"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "The WinRust SA demo app: GPUI windows, a rooted file browser, snapping and a taskbar overlay."
+
+[[bin]]
+name = "winrust-sa"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+ely-gpui-component.workspace = true
+gpui.workspace = true
+gpui_platform.workspace = true
+jiff.workspace = true
+raw-window-handle.workspace = true
+winrust-ui.workspace = true
+winrust-win32.workspace = true

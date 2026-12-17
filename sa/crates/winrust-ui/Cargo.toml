@@ -1,0 +1,12 @@
+[package]
+name = "winrust-ui"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Reusable GPUI components for WinRust SA: a file browser, a window list and a taskbar overlay bar."
+
+[dependencies]
+ely-gpui-component.workspace = true
+gpui.workspace = true
+jiff.workspace = true

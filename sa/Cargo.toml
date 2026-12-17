@@ -1,0 +1,44 @@
+# WinRust SA: reusable, standalone components, and the GPUI app that shows them.
+#
+# A workspace of its own, next to the WinRust shell workspace: GPUI and the shell's
+# Win32-only programs have different toolchains, profiles and dependency trees.
+[workspace]
+resolver = "3"
+members = ["crates/winrust-ui", "crates/winrust-win32", "crates/winrust-sa"]
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.100"
+license = "MIT OR Apache-2.0"
+
+[workspace.dependencies]
+anyhow = "1"
+ely-gpui-component = { git = "https://github.com/ELY-Open-Source/Ely-GPUI-Components", rev = "11be6d256f15ca6531d5ebc89dbdde9fc9d2d088" }
+gpui = { version = "=0.3.0", default-features = false }
+gpui_platform = { version = "=0.3.0" }
+jiff = "0.2"
+raw-window-handle = "0.6"
+winrust-ui = { path = "crates/winrust-ui" }
+winrust-win32 = { path = "crates/winrust-win32" }
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Dwm",
+    "Win32_Graphics_Gdi",
+    "Win32_System_Threading",
+    "Win32_UI_Accessibility",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[profile.release]
+opt-level = 2
+
+# Ely pins one GPUI snapshot and patches it; an app writes the patch itself
+# because a patch does not reach a dependent. Same rev as Ely's own Cargo.toml.
+[patch.crates-io]
+gpui = { git = "https://github.com/ELY-Open-Source/ely-gpui-pre.git", rev = "c8ea0b55e96eedc072b68d6348d72ce0d252040f" }
+gpui_platform_windows = { git = "https://github.com/ELY-Open-Source/ely-gpui-pre.git", rev = "c8ea0b55e96eedc072b68d6348d72ce0d252040f" }
+gpui_platform_macos = { git = "https://github.com/ELY-Open-Source/ely-gpui-pre.git", rev = "c8ea0b55e96eedc072b68d6348d72ce0d252040f" }
+gpui_platform_linux = { git = "https://github.com/ELY-Open-Source/ely-gpui-pre.git", rev = "c8ea0b55e96eedc072b68d6348d72ce0d252040f" }
+gpui_renderer_d3d11 = { git = "https://github.com/ELY-Open-Source/ely-gpui-pre.git", rev = "c8ea0b55e96eedc072b68d6348d72ce0d252040f" }

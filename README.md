@@ -26,6 +26,8 @@
   <a href="https://discord.gg/5H4r7kBsxP">Discord</a>
 </p>
 
+> **WinRust SA**: this repository also carries [`sa/`](sa/README.md), a separate Cargo workspace that turns the reusable pieces into standalone components (Win32 window services, GPUI views on [Ely](https://elygpui.com/components/)) and builds a GPUI demo app with a rooted file browser, snapping and a taskbar overlay. The shell described below is unchanged.
+
 <p align="center">English | <a href="README.ru.md">Русский</a> | <a href="README.ja.md">日本語</a> | <a href="README.pt-BR.md">Português (Brasil)</a> | <a href="README.zh.md">简体中文</a> | <a href="README.ko.md">한국어</a> | <a href="README.fr.md">Français</a></p>
 
 ![The WinRust bar with its settings menu, Ruby theme](docs/screenshots/taskbar.webp)
