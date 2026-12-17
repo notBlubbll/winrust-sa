@@ -4,7 +4,7 @@
 # Win32-only programs have different toolchains, profiles and dependency trees.
 [workspace]
 resolver = "3"
-members = ["crates/winrust-ui", "crates/winrust-win32", "crates/winrust-sa"]
+members = ["crates/winrust-ui", "crates/winrust-ui-web", "crates/winrust-win32", "crates/winrust-sa"]
 
 [workspace.package]
 edition = "2024"

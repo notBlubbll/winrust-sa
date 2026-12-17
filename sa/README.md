@@ -12,6 +12,7 @@ repository root. The shell's build scripts are unchanged; `sa` is excluded from 
 |---|---|---|
 | `crates/winrust-win32` | Standalone Win32 services: the window inventory, snapping / magnet sticking / tiling with a background drag watcher, and the styles and placement of a taskbar overlay window. Geometry is platform-free and tested. | `windows-sys` |
 | `crates/winrust-ui` | Reusable GPUI views: a file browser over a pluggable file system, a window list, and the taskbar overlay bar. | `ely-gpui-component`, `gpui` |
+| `crates/winrust-ui-web` | The browser build: the same views on GPUI's web target, with the in-memory file system. | `gpui_platform_web`, `wasm-bindgen` |
 | `crates/winrust-sa` | The app: pages for windows, files and settings, buttons that spawn demo windows, and the overlay window with an enable toggle. | both, plus `gpui_platform` |
 
 `winrust-ui` calls no Win32 function, so the same views build for the browser target
@@ -50,6 +51,18 @@ Tests for the platform-independent parts:
 ```powershell
 cargo test -p winrust-win32
 ```
+
+The browser build needs the `wasm32-unknown-unknown` target and a `wasm-bindgen`
+CLI matching the version in `Cargo.lock`:
+
+```powershell
+rustup target add wasm32-unknown-unknown
+powershell -ExecutionPolicy Bypass -File web-serve.ps1   # builds, then serves http://localhost:8000/
+```
+
+`web-serve.ps1` sets `RUSTC_BOOTSTRAP=1` because GPUI's web `wasm_thread` dependency
+uses an unstable feature on stable Rust, as it does in Zed. `-NoBuild` serves the last
+build; the server is plain `python -m http.server`.
 
 The first build is long: GPUI, the renderer and the Ely components compile from source. The
 GPUI patch in `sa/Cargo.toml` is the snapshot Ely pins; it must match Ely's, or the two GPUI

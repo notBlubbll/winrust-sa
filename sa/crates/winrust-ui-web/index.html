@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WinRust SA</title>
+    <style>
+      html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #131110; }
+    </style>
+  </head>
+  <body>
+    <script type="module">
+      import init from "./winrust-ui-web.js";
+      // Frames that fetch the wasm at once can fail one; the next try finds it cached.
+      for (let attempt = 1; ; attempt++) {
+        try {
+          await init();
+          break;
+        } catch (error) {
+          console.warn(`winrust-ui-web: start failed, try ${attempt}`, error);
+          if (attempt === 3) throw error;
+          await new Promise((wake) => setTimeout(wake, 1000 * attempt));
+        }
+      }
+    </script>
+  </body>
+</html>

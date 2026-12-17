@@ -7665,6 +7665,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "winrust-ui-web"
+version = "0.1.0"
+dependencies = [
+ "ely-gpui-component",
+ "gpui",
+ "gpui_platform",
+ "wasm-bindgen",
+ "winrust-ui",
+]
+
+[[package]]
 name = "winrust-win32"
 version = "0.1.0"
 dependencies = [
